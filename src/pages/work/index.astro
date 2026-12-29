@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Card from '../../components/Card.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const work = await getCollection('work');
+---
+
+<BaseLayout title="Work" description="Placeholder case studies from the Studio Name demo.">
+  <section class="section page-hero">
+    <p class="eyebrow">Work</p>
+    <h1>Case studies</h1>
+    <p class="lede">Each project is a markdown file with a photo, facts, and a short story.</p>
+  </section>
+  <section class="section section-tight">
+    <div class="grid-3">
+      {work.map((item) => (
+        <Card
+          href={`/work/${item.id}`}
+          title={item.data.title}
+          text={item.data.summary}
+          image={item.data.image}
+          imageAlt={item.data.imageAlt}
+          meta={`${item.data.location} · ${item.data.year}`}
+        />
+      ))}
+    </div>
+  </section>
+  <CtaBand title="Want a case study like these?" />
+</BaseLayout>

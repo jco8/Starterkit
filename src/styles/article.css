@@ -1,0 +1,18 @@
+/*
+  article.css — loaded only by journal / article pages.
+  Keep this file small. Shared type and layout already live in base.css.
+*/
+
+.article-hero img {
+  width: 100%;
+  max-height: 28rem;
+  object-fit: cover;
+}
+
+.article-body {
+  padding-bottom: var(--section-space);
+}
+
+.article-body .prose {
+  margin-inline: auto;
+}

@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Contact"
+  description={`Contact ${site.name}. Placeholder form for the starter kit.`}
+>
+  <section class="section page-hero">
+    <p class="eyebrow">Contact</p>
+    <h1>Start a project</h1>
+    <p class="lede">
+      This form is wired for Netlify Forms in the markup. On Cloudflare Pages, point it at your form
+      handler before launch. See docs/launch-checklist.md.
+    </p>
+  </section>
+  <section class="section section-tight">
+    <form class="form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="contact" />
+      <p class="visually-hidden">
+        <label>Do not fill this out <input name="bot-field" /></label>
+      </p>
+      <label>
+        Name
+        <input type="text" name="name" autocomplete="name" required />
+      </label>
+      <label>
+        Email
+        <input type="email" name="email" autocomplete="email" required />
+      </label>
+      <label>
+        Message
+        <textarea name="message" required></textarea>
+      </label>
+      <button class="btn btn-primary" type="submit">Send message</button>
+    </form>
+    <p class="muted" style="margin-top: 1.5rem;">
+      Or write {site.email} / call <a href={site.phoneHref}>{site.phone}</a>.
+    </p>
+  </section>
+</BaseLayout>

@@ -1,0 +1,35 @@
+---
+import { nav, site } from '../data/site';
+import Button from './Button.astro';
+
+const path = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="bar">
+    <a class="logo" href="/">{site.name}</a>
+    <nav class="nav-desktop" aria-label="Primary">
+      {nav.map((item) => (
+        <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>
+          {item.label}
+        </a>
+      ))}
+      <Button href="/contact">Start a project</Button>
+    </nav>
+    <button
+      class="menu-toggle"
+      type="button"
+      data-menu-toggle
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+    >
+      <span class="visually-hidden">Menu</span>
+      <span class="bars" aria-hidden="true"></span>
+    </button>
+  </div>
+  <nav id="mobile-nav" class="nav-panel" data-menu-panel aria-label="Mobile">
+    {nav.map((item) => (
+      <a href={item.href}>{item.label}</a>
+    ))}
+  </nav>
+</header>

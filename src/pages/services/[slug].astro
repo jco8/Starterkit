@@ -1,0 +1,46 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Accordion from '../../components/Accordion.astro';
+import '../../styles/service.css';
+
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  return services.map((service) => ({
+    params: { slug: service.id },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+const { Content } = await render(service);
+
+const faqs = service.data.points.map((point) => ({
+  title: point,
+  body: 'Placeholder detail for this service point. Replace it with the real process, timing, or deliverable.',
+}));
+---
+
+<BaseLayout title={service.data.title} description={service.data.summary}>
+  <section class="section page-hero">
+    <p class="eyebrow">Service</p>
+    <h1>{service.data.title}</h1>
+    <p class="lede">{service.data.summary}</p>
+  </section>
+  <section class="section section-tight">
+    <div class="prose">
+      <Content />
+    </div>
+  </section>
+  <section class="section section-tight">
+    <ul class="service-points">
+      {service.data.points.map((point) => <li>{point}</li>)}
+    </ul>
+  </section>
+  <section class="section section-tight">
+    <h2>Details</h2>
+    <Accordion items={faqs} />
+  </section>
+  <CtaBand title={`Talk about ${service.data.title.toLowerCase()}`} />
+</BaseLayout>

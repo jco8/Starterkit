@@ -1,0 +1,57 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/article.css';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('journal');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const dateLabel = post.data.date.toLocaleDateString('en-US', {
+  month: 'long',
+  day: 'numeric',
+  year: 'numeric',
+});
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.data.title,
+  datePublished: post.data.date.toISOString(),
+  description: post.data.summary,
+  image: post.data.image,
+  author: { '@type': 'Organization', name: site.name },
+};
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.summary}
+  image={post.data.image}
+  type="article"
+  jsonLd={jsonLd}
+>
+  <article>
+    <section class="section page-hero">
+      <p class="eyebrow">Journal</p>
+      <h1>{post.data.title}</h1>
+      <p class="meta-row"><time datetime={post.data.date.toISOString()}>{dateLabel}</time></p>
+      <p class="lede">{post.data.summary}</p>
+    </section>
+    <section class="section section-tight article-hero">
+      <img class="full-width" src={post.data.image} alt={post.data.imageAlt} width="1600" height="900" />
+    </section>
+    <section class="section section-tight article-body">
+      <div class="prose">
+        <Content />
+      </div>
+    </section>
+  </article>
+</BaseLayout>

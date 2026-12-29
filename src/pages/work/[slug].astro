@@ -1,0 +1,61 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import '../../styles/case-study.css';
+
+export async function getStaticPaths() {
+  const work = await getCollection('work');
+  return work.map((item) => ({
+    params: { slug: item.id },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props;
+const { Content } = await render(item);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: item.data.title,
+  description: item.data.summary,
+  image: item.data.image,
+};
+---
+
+<BaseLayout
+  title={item.data.title}
+  description={item.data.summary}
+  image={item.data.image}
+  jsonLd={jsonLd}
+>
+  <section class="section page-hero">
+    <p class="eyebrow">Case study</p>
+    <h1>{item.data.title}</h1>
+    <p class="lede">{item.data.summary}</p>
+  </section>
+  <section class="section section-tight">
+    <div class="media-frame full-width">
+      <img src={item.data.image} alt={item.data.imageAlt} width="1400" height="900" />
+    </div>
+  </section>
+  <section class="section section-tight">
+    <div class="case-layout">
+      <div class="prose">
+        <Content />
+      </div>
+      <dl class="case-facts">
+        <dt>Client</dt>
+        <dd>{item.data.client}</dd>
+        <dt>Place</dt>
+        <dd>{item.data.location}</dd>
+        <dt>Year</dt>
+        <dd>{item.data.year}</dd>
+        <dt>Services</dt>
+        <dd>{item.data.services.join(', ')}</dd>
+      </dl>
+    </div>
+  </section>
+  <CtaBand title="Have a similar project?" />
+</BaseLayout>

@@ -1,0 +1,38 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import '../../styles/location.css';
+
+export async function getStaticPaths() {
+  const locations = await getCollection('locations');
+  return locations.map((location) => ({
+    params: { slug: location.id },
+    props: { location },
+  }));
+}
+
+const { location } = Astro.props;
+const { Content } = await render(location);
+---
+
+<BaseLayout
+  title={`${location.data.town}`}
+  description={location.data.summary}
+  image={location.data.image}
+>
+  <section class="location-hero full-width">
+    <img src={location.data.image} alt={location.data.imageAlt} width="1600" height="900" />
+    <div class="copy">
+      <p class="eyebrow">Location</p>
+      <h1>{location.data.town}</h1>
+    </div>
+  </section>
+  <section class="section">
+    <p class="lede">{location.data.summary}</p>
+    <div class="prose" style="margin-top: 1.5rem;">
+      <Content />
+    </div>
+  </section>
+  <CtaBand title={`Start a project in ${location.data.town}`} />
+</BaseLayout>

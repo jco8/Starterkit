@@ -1,0 +1,9 @@
+# Netlify: static Astro output. Do not deploy from this kit until a client site is ready.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Pretty 404s are handled by Astro's 404.html automatically on Netlify.
