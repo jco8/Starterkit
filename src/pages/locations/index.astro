@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Card from '../../components/Card.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const locations = (await getCollection('locations')).sort((a, b) =>
+  a.data.town.localeCompare(b.data.town)
+);
+---
+
+<BaseLayout
+  title="Locations"
+  description="Demo town pages for Harborview, Millbrook, and Cedar Ridge."
+>
+  <section class="section page-hero">
+    <p class="eyebrow">Locations</p>
+    <h1>Towns we serve</h1>
+    <p class="lede">Each town is a markdown file. Write unique copy. Do not clone doorway pages.</p>
+  </section>
+  <section class="section section-tight">
+    <div class="grid-3">
+      {locations.map((location) => (
+        <Card
+          href={`/locations/${location.id}`}
+          title={location.data.town}
+          text={location.data.summary}
+          image={location.data.image}
+          imageAlt={location.data.imageAlt}
+        />
+      ))}
+    </div>
+  </section>
+  <CtaBand title="Working in another town?" />
+</BaseLayout>

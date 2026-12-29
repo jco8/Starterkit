@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Card from '../../components/Card.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  title="Services"
+  description="Placeholder services from Studio Name: brand identity, website design, and space planning."
+>
+  <section class="section page-hero">
+    <p class="eyebrow">Services</p>
+    <h1>What we take on</h1>
+    <p class="lede">These pages are generated from src/content/services. Edit a file to change a page.</p>
+  </section>
+  <section class="section section-tight">
+    <div class="grid-3">
+      {services.map((service) => (
+        <Card
+          href={`/services/${service.id}`}
+          title={service.data.title}
+          text={service.data.summary}
+        />
+      ))}
+    </div>
+  </section>
+  <CtaBand title="Need one of these for a real client?" />
+</BaseLayout>

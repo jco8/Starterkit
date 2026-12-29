@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+---
+
+<BaseLayout title="Page not found" description="That page is not in this site." noindex={true}>
+  <section class="section page-hero">
+    <p class="eyebrow">404</p>
+    <h1>Page not found</h1>
+    <p class="lede">The link may be old, or the page may have moved.</p>
+    <div class="cluster" style="margin-top: 1.5rem;">
+      <Button href="/">Back home</Button>
+      <Button href="/contact" variant="outline">Contact</Button>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,19 @@
+/*
+  service.css — loaded only by service detail pages.
+*/
+
+.service-points {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.service-points li {
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-bg-elevated);
+  border-left: 3px solid var(--color-accent);
+  list-style: none;
+}
+
+.service-points {
+  padding: 0;
+}

@@ -1,0 +1,21 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  text?: string;
+  image?: string;
+  imageAlt?: string;
+  meta?: string;
+}
+
+const { href, title, text, image, imageAlt = '', meta } = Astro.props;
+---
+
+<a class="card reveal" href={href}>
+  {image && <img src={image} alt={imageAlt} width="800" height="600" loading="lazy" decoding="async" />}
+  <div class="card-body">
+    {meta && <p class="eyebrow">{meta}</p>}
+    <h3>{title}</h3>
+    {text && <p class="muted">{text}</p>}
+  </div>
+</a>

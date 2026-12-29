@@ -1,0 +1,110 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import Card from '../components/Card.astro';
+import Accordion from '../components/Accordion.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const work = await getCollection('work');
+const posts = (await getCollection('journal')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const faqs = [
+  {
+    title: 'What is this demo site?',
+    body: 'A placeholder brand called Studio Name, built so you can see every page type in the starter kit. Replace the content files and tokens for a real client.',
+  },
+  {
+    title: 'Do I need JavaScript to use the site?',
+    body: 'No. The menu, accordion, and links work without it. JavaScript only adds scroll reveal, the small-screen menu polish, and lazy background video.',
+  },
+  {
+    title: 'How do I change the colors?',
+    body: 'Edit src/styles/tokens.css. Components read those values. You should not hunt through every stylesheet to re-skin a client site.',
+  },
+];
+---
+
+<BaseLayout title={site.name} description={site.description}>
+  <Hero
+    eyebrow="Placeholder studio"
+    title="Local craft. Clear work."
+    lede="A reusable starting point for client websites: tokens, components, and pages generated from content files."
+    image="/images/hero.jpg"
+    imageAlt="Dim architecture studio with drawings on a work table"
+    videoSrc="/video/hero.mp4"
+    primaryHref="/contact"
+    primaryLabel="Start a project"
+    secondaryHref="/work"
+    secondaryLabel="See the work"
+  />
+
+  <section class="section">
+    <SectionTitle
+      eyebrow="Services"
+      title="Three ways we help"
+      lede="Each card is generated from a markdown file. Add a file, and a page appears."
+    />
+    <div class="grid-3">
+      {services.map((service) => (
+        <Card
+          href={`/services/${service.id}`}
+          title={service.data.title}
+          text={service.data.summary}
+          meta="Service"
+        />
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <SectionTitle
+      eyebrow="Work"
+      title="Recent rooms and sites"
+      lede="Case studies live in a content collection. The homepage only asks for the list."
+    />
+    <div class="grid-3">
+      {work.map((item) => (
+        <Card
+          href={`/work/${item.id}`}
+          title={item.data.title}
+          text={item.data.summary}
+          image={item.data.image}
+          imageAlt={item.data.imageAlt}
+          meta={item.data.location}
+        />
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <SectionTitle eyebrow="Journal" title="Notes from the studio" />
+    <div class="grid-3">
+      {posts.map((post) => (
+        <Card
+          href={`/journal/${post.id}`}
+          title={post.data.title}
+          text={post.data.summary}
+          image={post.data.image}
+          imageAlt={post.data.imageAlt}
+          meta={post.data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+        />
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <SectionTitle eyebrow="FAQ" title="Straight answers" />
+    <Accordion items={faqs} />
+  </section>
+
+  <CtaBand
+    title="Have a project in mind?"
+    text="Tell us the town, the offer, and the deadline. We will reply with next steps."
+  />
+</BaseLayout>

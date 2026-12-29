@@ -1,0 +1,19 @@
+{
+  "name": "starterkit",
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Studio 88 reusable Astro website starter kit and design system",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.4"
+  }
+}

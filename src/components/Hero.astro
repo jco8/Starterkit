@@ -1,0 +1,66 @@
+---
+import Button from './Button.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lede?: string;
+  image: string;
+  imageAlt?: string;
+  videoSrc?: string;
+  primaryHref?: string;
+  primaryLabel?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  lede,
+  image,
+  imageAlt = '',
+  videoSrc,
+  primaryHref,
+  primaryLabel,
+  secondaryHref,
+  secondaryLabel,
+} = Astro.props;
+---
+
+<section class="hero full-width">
+  <div class="hero-media">
+    {videoSrc ? (
+      <>
+        <img src={image} alt={imageAlt} width="1600" height="900" />
+        <video
+          data-bg-video
+          muted
+          loop
+          playsinline
+          preload="none"
+          poster={image}
+          aria-hidden="true"
+        >
+          <source src={videoSrc} type="video/mp4" />
+        </video>
+      </>
+    ) : (
+      <img src={image} alt={imageAlt} width="1600" height="900" fetchpriority="high" />
+    )}
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-copy">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{title}</h1>
+    {lede && <p class="lede">{lede}</p>}
+    {(primaryHref || secondaryHref) && (
+      <div class="cluster" style="margin-top: 1.5rem;">
+        {primaryHref && primaryLabel && <Button href={primaryHref}>{primaryLabel}</Button>}
+        {secondaryHref && secondaryLabel && (
+          <Button href={secondaryHref} variant="outline">{secondaryLabel}</Button>
+        )}
+      </div>
+    )}
+  </div>
+</section>

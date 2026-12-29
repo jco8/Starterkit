@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Card from '../../components/Card.astro';
+
+const posts = (await getCollection('journal')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+
+<BaseLayout title="Journal" description="Placeholder articles from the Studio Name demo journal.">
+  <section class="section page-hero">
+    <p class="eyebrow">Journal</p>
+    <h1>Notes</h1>
+    <p class="lede">Articles are markdown files in src/content/journal.</p>
+  </section>
+  <section class="section section-tight">
+    <div class="grid-3">
+      {posts.map((post) => (
+        <Card
+          href={`/journal/${post.id}`}
+          title={post.data.title}
+          text={post.data.summary}
+          image={post.data.image}
+          imageAlt={post.data.imageAlt}
+          meta={post.data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+        />
+      ))}
+    </div>
+  </section>
+</BaseLayout>
